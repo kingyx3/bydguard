@@ -62,6 +62,18 @@ class QuickStartTests(unittest.TestCase):
         require.assert_called_once_with("adb", "target")
         install.assert_called_once_with("adb", "target", Path("manifest.json").resolve(), "aapt", "apksigner")
 
+    def test_menu_firmware_check_offline(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            package = Path(tmp) / "fixture.zip"
+            package.write_bytes(b"synthetic fixture")
+            inputs = ["9", str(package), "", "", "0"]
+            with patch("builtins.input", side_effect=inputs), patch.object(bg, "run") as run, contextlib.redirect_stdout(io.StringIO()) as output:
+                self.assertEqual(qs.run_menu("adb", "aapt", "apksigner"), 0)
+            run.assert_not_called()
+            self.assertIn("observed-only", output.getvalue())
+            self.assertIn('"firmware_operation": "blocked"', output.getvalue())
+            self.assertEqual(package.read_bytes(), b"synthetic fixture")
+
     def test_menu_plan_default_read_only(self):
         with patch("builtins.input", side_effect=["1", "", "", "", "", "", "0"]), \
              patch.object(bg, "run") as run, contextlib.redirect_stdout(io.StringIO()) as output:

@@ -20,10 +20,11 @@ Independent Android infotainment compatibility experiments. Not affiliated with 
 | Android Probe + authorization assistant | Permission-free APK; reports build info and manually selected authorization type |
 | Desktop Installer | Menu-driven desktop wizard and Python CLI: automatic official release downloads, local signer pins, firmware planning, explicit authorized-device checks, APK integrity/signature checks, Rescue then Strike installation, package verification |
 | Legacy IMEI or QR verification | Guided supported authorization only; no unlock credentials or bypass |
+| Firmware recovery package inspection | Offline SHA-256 and byte-size comparison; no signature or compatibility approval |
 | Firmware downgrade | Blocked pending verified compatibility and supported restoration |
 | Permanent ADB / parked surveillance | Not verified; requires real-car testing |
 
-**Quick start:** read [Installer setup and test procedure](docs/INSTALLER.md) and [Firmware research and compatibility limits](docs/FIRMWARE.md). Get the installer source ZIP from the **Test Installer** workflow's `bydguard-installer` artifact after a successful run. For the Android APK use **Build Probe APK** as described below. No third-party APKs or firmware are bundled.
+**Quick start:** read [Installer setup and test procedure](docs/INSTALLER.md) and [Firmware research and compatibility limits](docs/FIRMWARE.md). Get the installer source ZIP from the **Test Installer** workflow's `bydguard-installer` artifact after a successful run. For the Android APK use **Build Probe APK** as described below. No third-party APKs or firmware are bundled. For a manufacturer-provided recovery package, use wizard option **9** (read-only integrity report).
 
 ## BYDGuard Probe — v0.2.0
 

@@ -39,3 +39,22 @@ A qualified manufacturer-authorized service provider must establish the exact mo
 ## Evidence to collect safely
 
 Record only model, region, full non-unique software and hardware version, whether the authorization UI is password or QR, ordinary APK launch status, and the manufacturer/service provider's compatibility determination. Do not submit IMEI, ICCID, VIN, QR content, unlock credentials, firmware downloads, or screenshots containing them to a public issue.
+
+
+## Recovery package sourcing (30 Dec 2026)
+
+- **Manufacturer:** [BYD Singapore technical service](https://sg.byd.com/contact-us/) lists `bydservice.sg@byd.com` and +65 6715 3768. Request official availability of the exact full 2608 recovery build, manufacturer signature/provenance, trusted integrity metadata and an authorized restoration option. Ask whether the specific hardware and market support any older firmware. Do not assume that a dealer can provide downloadable files.
+- **Community:** The BYD Club Italia guide documents a 2511/2404 scenario and references its firmware archive. Request clarification of original provenance, full build identifiers, and exact hardware/market compatibility from the maintainers. The archive is not an official source. Do not treat a community checksum or matching version prefix as manufacturer authorization.
+- Neither an authenticated 2608 recovery package nor an approved earlier build for this exact Singapore configuration has been established.
+
+## Offline recovery package integrity check
+
+After receiving the original package from a supported source, choose **9** in the desktop wizard, or run the standalone checker (Python 3.10+, no SDK or vehicle required):
+
+```sh
+python installer/firmware_check.py /path/to/local-recovery-package.zip
+```
+
+If the manufacturer has supplied independently authenticated expected SHA-256 and size values, enter those in the wizard. The CLI also accepts `--sha256` and `--size` in bytes. The tool streams the local file without extracting, uploading, downloading or changing it. A mismatch returns exit code 1; a read/metadata error returns 2. Exit code 0 only indicates a completed observation or match with the supplied fields, not permission to install.
+
+Even a complete match cannot establish manufacturer signature validity, firmware authenticity, model/region compatibility, safe downgrade eligibility or supported restoration. **Every report keeps firmware operations blocked.** Manufacturer confirmation and authorized servicing remain necessary. The package and any private service correspondence should stay outside the public repository.

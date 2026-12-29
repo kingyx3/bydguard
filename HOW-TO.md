@@ -49,7 +49,7 @@ Keep your VIN, IMEI, ICCID, QR tokens, passwords and any sensitive screenshots p
 | Debugging is enabled and approved | Continue to Part 3. |
 | Unknown screen or authorization fails | Stop and obtain supported authorization before attempting installation. |
 
-For the Singapore Atto 2 with system version `13.1.33.2608010.1` and hardware `V02.E03.00.02.03`, the observed QR screen is recorded in our compatibility database. Firmware 2404 is a research lead only, **not an approved downgrade**. See [Firmware research](docs/FIRMWARE.md). No automatic firmware fallback is available.
+For the Singapore Atto 2 with system version `13.1.33.2608010.1` and hardware `V02.E03.00.02.03`, the observed QR screen is recorded in our compatibility database. Firmware 2404 is a research lead only, **not an approved downgrade**. See [Firmware research](docs/FIRMWARE.md). No automatic firmware fallback is available. If the manufacturer supplies a recovery package, use menu option **9** to calculate its SHA-256 and compare it with independently authenticated metadata. See [recovery package sourcing](docs/FIRMWARE.md#recovery-package-sourcing-30-dec-2026). This does not authenticate the manufacturer's signature, establish compatibility or enable flashing.
 
 ## Part 3: Start the desktop wizard
 
@@ -86,6 +86,7 @@ The wizard presents this menu (use 8 for the automated route above, or the manua
 5. Install Rescue, then Strike (authorized ADB only)
 6. Verify existing installation after a normal restart
 7. Set Android SDK tool paths for this session
+9. Inspect a local firmware recovery package (read-only)
 0. Exit
 ```
 

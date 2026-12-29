@@ -8,6 +8,7 @@ from pathlib import Path
 
 import bydguard as bg
 import automation as auto
+import firmware_check as fw
 
 
 def prompt(label: str, default: str | None = None) -> str:
@@ -87,6 +88,7 @@ def run_menu(adb: str, aapt: str, apksigner: str, state: Path | None = None) -> 
         print("5. Install Rescue, then Strike (authorized ADB only)")
         print("6. Verify existing installation after a normal restart")
         print("7. Set Android SDK tool paths for this session")
+        print("9. Inspect a local firmware recovery package (read-only)")
         print("0. Exit")
         try:
             choice = prompt("Choose an option", "8")
@@ -122,6 +124,12 @@ def run_menu(adb: str, aapt: str, apksigner: str, state: Path | None = None) -> 
                     bg.install(adb, serial, manifest, aapt, apksigner)
                 else:
                     bg.verify(adb, serial, manifest)
+            elif choice == "9":
+                print("Local file integrity only; no signature or vehicle compatibility verification.")
+                path = local_path("Path to original recovery package")
+                digest = prompt("Independently published SHA-256 (Enter if unknown)") or None
+                size = prompt("Independently published size in bytes (Enter if unknown)")
+                show(fw.inspect_package(path, digest, int(size) if size else None))
             elif choice == "7":
                 adb = prompt("Path to adb (or command on PATH)", adb)
                 aapt = prompt("Path to aapt (or command on PATH)", aapt)

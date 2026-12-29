@@ -43,6 +43,8 @@ jobs:
         run: python installer/bydguard.py --version
       - name: Verify wizard help
         run: python installer/quickstart.py --help
+      - name: Verify firmware checker help
+        run: python installer/firmware_check.py --help
 
   artifact:
     needs: test
@@ -53,7 +55,7 @@ jobs:
       - name: Stage installer source and instructions
         run: |
           mkdir -p dist/installer dist/docs
-          cp installer/bydguard.py installer/quickstart.py installer/automation.py installer/profiles.json installer/manifest.example.json dist/installer/
+          cp installer/bydguard.py installer/quickstart.py installer/automation.py installer/firmware_check.py installer/profiles.json installer/manifest.example.json dist/installer/
           cp docs/INSTALLER.md docs/FIRMWARE.md dist/docs/
           cp README.md HOW-TO.md Start-BYDGuard.cmd dist/
           (cd dist && sha256sum installer/* docs/* README.md HOW-TO.md Start-BYDGuard.cmd > SHA256SUMS)
