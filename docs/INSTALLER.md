@@ -2,6 +2,8 @@
 
 **Status: experimental; installs normal APKs only after authorized ADB is working.** Neither a universal ADB unlock nor a firmware downgrade tool. No real-vehicle install has been validated yet.
 
+If you're new, start with [HOW-TO.md](../HOW-TO.md). The menu-driven wizard (`Start-BYDGuard.cmd` on Windows, or `python3 installer/quickstart.py` on macOS/Linux) provides an easy front end to these same operations. The commands below are the advanced/manual equivalent.
+
 ## What you need
 
 - A Windows, macOS, or Linux computer with Python 3.10+ (no third-party Python libraries).

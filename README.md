@@ -2,12 +2,21 @@
 
 Independent Android infotainment compatibility experiments. Not affiliated with or endorsed by BYD.
 
+## Start here
+
+**[HOW TO USE BYDGuard — step-by-step guide](HOW-TO.md)**
+
+- **Android Probe:** [Download the APK artifact from Build Probe APK](https://github.com/kingyx3/bydguard/actions/workflows/build.yml).
+- **Desktop wizard:** [Download the latest successful Test Installer artifact](https://github.com/kingyx3/bydguard/actions/workflows/installer.yml). Extract `bydguard-installer`, then double-click `Start-BYDGuard.cmd` on Windows or run `python3 installer/quickstart.py` in Terminal on macOS/Linux. Python 3.10+ and Android SDK tools are required for installation.
+- **Already authorized ADB?** Use the wizard to check the target, build a verified APK manifest, install Rescue then Strike, and verify.
+- **IMEI or QR authorization required?** Obtain supported authorization first. The wizard does not unlock ADB or downgrade firmware.
+
 ## BYDGuard v0.2.0 — experimental toolkit
 
 | Component | Status |
 | --- | --- |
 | Android Probe + authorization assistant | Permission-free APK; reports build info and manually selected authorization type |
-| Desktop Installer | Local Python CLI: firmware planning, explicit authorized-device checks, APK integrity/signature checks, Rescue then Strike installation, package verification |
+| Desktop Installer | Menu-driven desktop wizard and Python CLI: firmware planning, explicit authorized-device checks, APK integrity/signature checks, Rescue then Strike installation, package verification |
 | Legacy IMEI or QR verification | Guided supported authorization only; no unlock credentials or bypass |
 | Firmware downgrade | Blocked pending verified compatibility and supported restoration |
 | Permanent ADB / parked surveillance | Not verified; requires real-car testing |

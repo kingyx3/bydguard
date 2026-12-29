@@ -6,12 +6,18 @@ on:
       - 'installer/**'
       - 'tests/**'
       - 'docs/**'
+      - 'HOW-TO.md'
+      - 'README.md'
+      - 'Start-BYDGuard.cmd'
       - '.github/workflows/installer.yml'
   pull_request:
     paths:
       - 'installer/**'
       - 'tests/**'
       - 'docs/**'
+      - 'HOW-TO.md'
+      - 'README.md'
+      - 'Start-BYDGuard.cmd'
       - '.github/workflows/installer.yml'
   workflow_dispatch:
 
@@ -35,6 +41,8 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Verify CLI
         run: python installer/bydguard.py --version
+      - name: Verify wizard help
+        run: python installer/quickstart.py --help
 
   artifact:
     needs: test
@@ -45,10 +53,10 @@ jobs:
       - name: Stage installer source and instructions
         run: |
           mkdir -p dist/installer dist/docs
-          cp installer/bydguard.py installer/profiles.json installer/manifest.example.json dist/installer/
+          cp installer/bydguard.py installer/quickstart.py installer/profiles.json installer/manifest.example.json dist/installer/
           cp docs/INSTALLER.md docs/FIRMWARE.md dist/docs/
-          cp README.md dist/
-          (cd dist && sha256sum installer/* docs/* README.md > SHA256SUMS)
+          cp README.md HOW-TO.md Start-BYDGuard.cmd dist/
+          (cd dist && sha256sum installer/* docs/* README.md HOW-TO.md Start-BYDGuard.cmd > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
           name: bydguard-installer
