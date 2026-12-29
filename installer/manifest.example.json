@@ -1,0 +1,14 @@
+{
+  "rescue": {
+    "path": "Strike-ADB-Rescue.apk",
+    "package": "REPLACE_WITH_OFFICIAL_RESCUE_PACKAGE_NAME",
+    "sha256": "REPLACE_WITH_VERIFIED_FILE_SHA256",
+    "signer_sha256": "REPLACE_WITH_TRUSTED_SIGNER_SHA256"
+  },
+  "strike": {
+    "path": "Strike.apk",
+    "package": "REPLACE_WITH_OFFICIAL_STRIKE_PACKAGE_NAME",
+    "sha256": "REPLACE_WITH_VERIFIED_FILE_SHA256",
+    "signer_sha256": "REPLACE_WITH_TRUSTED_SIGNER_SHA256"
+  }
+}

@@ -1,0 +1,57 @@
+name: Test Installer
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'installer/**'
+      - 'tests/**'
+      - 'docs/**'
+      - '.github/workflows/installer.yml'
+  pull_request:
+    paths:
+      - 'installer/**'
+      - 'tests/**'
+      - 'docs/**'
+      - '.github/workflows/installer.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Verify CLI
+        run: python installer/bydguard.py --version
+
+  artifact:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - name: Stage installer source and instructions
+        run: |
+          mkdir -p dist/installer dist/docs
+          cp installer/bydguard.py installer/profiles.json installer/manifest.example.json dist/installer/
+          cp docs/INSTALLER.md docs/FIRMWARE.md dist/docs/
+          cp README.md dist/
+          (cd dist && sha256sum installer/* docs/* README.md > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bydguard-installer
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30

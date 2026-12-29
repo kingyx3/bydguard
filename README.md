@@ -2,9 +2,21 @@
 
 Independent Android infotainment compatibility experiments. Not affiliated with or endorsed by BYD.
 
-## BYDGuard Probe — v0.1.0
+## BYDGuard v0.2.0 — experimental toolkit
 
-A minimal, permission-free Android app to test whether a head unit accepts a normal APK and can launch it. It reads only standard Android build information: manufacturer, model, Android release/API, supported CPU ABIs, and build display ID. Nothing is collected remotely or written to vehicle systems. The optional **Copy report** action copies the displayed information to the clipboard so you can manually share it.
+| Component | Status |
+| --- | --- |
+| Android Probe + authorization assistant | Permission-free APK; reports build info and manually selected authorization type |
+| Desktop Installer | Local Python CLI: firmware planning, explicit authorized-device checks, APK integrity/signature checks, Rescue then Strike installation, package verification |
+| Legacy IMEI or QR verification | Guided supported authorization only; no unlock credentials or bypass |
+| Firmware downgrade | Blocked pending verified compatibility and supported restoration |
+| Permanent ADB / parked surveillance | Not verified; requires real-car testing |
+
+**Quick start:** read [Installer setup and test procedure](docs/INSTALLER.md) and [Firmware research and compatibility limits](docs/FIRMWARE.md). Get the installer source ZIP from the **Test Installer** workflow's `bydguard-installer` artifact after a successful run. For the Android APK use **Build Probe APK** as described below. No third-party APKs or firmware are bundled.
+
+## BYDGuard Probe — v0.2.0
+
+A minimal, permission-free Android app to test whether a head unit accepts a normal APK and can launch it. It reads only standard Android build information: manufacturer, model, Android release/API, supported CPU ABIs, and build display ID. Nothing is collected remotely or written to vehicle systems. The optional **Copy report** action copies the displayed information and the manually selected authorization type to the clipboard so you can review and manually share it. The new authorization assistant provides separate guidance for legacy IMEI/password, QR authorization, or already-authorized ADB; it cannot perform verification itself.
 
 **It does not unlock ADB, change engineering settings, access cameras, record footage, or guarantee compatibility with any car.** This is the first installation feasibility experiment, not a commercial release.
 
@@ -37,4 +49,4 @@ The debug APK is `app/build/outputs/apk/debug/app-debug.apk`.
 The CI workflow verifies that the APK is signed and declares no Android permissions, then publishes it with a checksum. GitHub Actions uses a fresh debug signing key; builds aren't guaranteed to update an earlier installation in place. Uninstall the previous probe first if the signatures differ.
 
 ### Scope
-The first milestone is a clean USB-install/launch report. Further development is contingent on real-device testing and supported access to hardware. Do not use this app while driving; it is designed for a parked vehicle. No proprietary BYD SDK, credentials, or firmware are included.
+The first milestone is a clean USB-install/launch report. The desktop installer is available for authorized ADB connections, but firmware changes and unlock mechanisms remain unverified. Further development is contingent on real-device testing and supported access to hardware. Do not use this app while driving; it is designed for a parked vehicle. No proprietary BYD SDK, credentials, or firmware are included.

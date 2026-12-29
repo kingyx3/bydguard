@@ -15,6 +15,8 @@ import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
 import android.widget.LinearLayout;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -68,6 +70,45 @@ public final class MainActivity extends Activity {
         }
         root.addView(info);
         space(root, 14);
+        LinearLayout authorization = panel();
+        authorization.addView(text("Authorization assistant", 20, PRIMARY, true));
+        space(authorization, 6);
+        authorization.addView(text("Select the screen you observed. This does not authorize ADB or modify firmware.", 16, MUTED, false));
+        final String[] labelsAuth = {"Not sure", "IMEI/password screen", "QR authorization screen", "ADB already authorized"};
+        final String[] route = {
+            "Identify the verification type using the vehicle's supported settings or service channel.",
+            "Complete supported verification with an authorized credential on the head unit. Then use BYDGuard Installer on a computer.",
+            "Complete manufacturer-supported QR verification. A downgrade for this build is not verified; do not flash it.",
+            "Use the desktop installer to verify the connection and install the official APKs."
+        };
+        final int[] selected = {0};
+        RadioGroup options = new RadioGroup(this);
+        options.setOrientation(LinearLayout.VERTICAL);
+        for (int i = 0; i < labelsAuth.length; i++) {
+            RadioButton item = new RadioButton(this);
+            item.setId(View.generateViewId());
+            item.setText(labelsAuth[i]);
+            item.setTextColor(PRIMARY);
+            item.setButtonTintList(ColorStateList.valueOf(ACCENT));
+            item.setMinHeight(dp(48));
+            options.addView(item);
+        }
+        TextView next = text(route[0], 16, PRIMARY, false);
+        options.setOnCheckedChangeListener((group, checkedId) -> {
+            for (int i = 0; i < group.getChildCount(); i++) {
+                if (group.getChildAt(i).getId() == checkedId) {
+                    selected[0] = i;
+                    next.setText(route[i]);
+                    break;
+                }
+            }
+        });
+        options.check(options.getChildAt(0).getId());
+        authorization.addView(options);
+        space(authorization, 8);
+        authorization.addView(next);
+        root.addView(authorization);
+        space(root, 14);
         Button copy = new Button(this);
         copy.setText(R.string.copy_report);
         copy.setAllCaps(false);
@@ -78,7 +119,7 @@ public final class MainActivity extends Activity {
         copy.setOnClickListener(v -> {
             ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
             if (clipboard != null) {
-                clipboard.setPrimaryClip(ClipData.newPlainText("BYDGuard Probe report", report.toString()));
+                clipboard.setPrimaryClip(ClipData.newPlainText("BYDGuard Probe report", report.toString() + "Observed authorization: " + labelsAuth[selected[0]] + "\n"));
                 Toast.makeText(this, R.string.report_copied, Toast.LENGTH_SHORT).show();
             }
         });

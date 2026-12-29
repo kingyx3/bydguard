@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "model": "Atto 2",
+      "region": "SG",
+      "hardware": "V02.E03.00.02.03",
+      "firmware": "13.1.33.2608010.1",
+      "authorization": "qr",
+      "evidence": "owner-observed",
+      "downgrade_status": "blocked-unverified",
+      "research_note": "2404 is a community-reported legacy build, not an approved target for this configuration. No verified restore package or manufacturer-supported downgrade procedure is recorded."
+    }
+  ]
+}

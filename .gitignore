@@ -7,3 +7,10 @@ local.properties
 *.jks
 *.keystore
 *.apk
+
+__pycache__/
+*.py[cod]
+.venv/
+manifest.json
+*.zip
+*.img
