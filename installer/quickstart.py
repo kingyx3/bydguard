@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 import bydguard as bg
+import automation as auto
 
 
 def prompt(label: str, default: str | None = None) -> str:
@@ -70,13 +71,16 @@ def choose_serial(adb: str) -> str:
     return serial
 
 
-def run_menu(adb: str, aapt: str, apksigner: str) -> int:
+def run_menu(adb: str, aapt: str, apksigner: str, state: Path | None = None) -> int:
     print(f"\nBYDGuard Quick Start | installer {bg.VERSION}")
     print("Only for an owner-authorized, parked vehicle. This tool cannot unlock ADB or flash firmware.")
     print("HOW-TO.md contains setup and troubleshooting.")
-    last_manifest: Path | None = None
+    state = state if state is not None else Path.home() / ".bydguard"
+    latest = state / "latest-manifest.json"
+    last_manifest: Path | None = latest if latest.is_file() else None
     while True:
-        print("\n1. Check firmware / authorization plan (offline)")
+        print("\n8. Recommended: download official APKs and guide installation (personal use)")
+        print("1. Check firmware / authorization plan (offline)")
         print("2. List ADB devices / check vehicle")
         print("3. Inspect a downloaded APK")
         print("4. Build a verified APK manifest")
@@ -85,10 +89,13 @@ def run_menu(adb: str, aapt: str, apksigner: str) -> int:
         print("7. Set Android SDK tool paths for this session")
         print("0. Exit")
         try:
-            choice = prompt("Choose an option")
+            choice = prompt("Choose an option", "8")
             if choice == "0":
                 return 0
-            if choice == "1":
+            if choice == "8":
+                adb, aapt, apksigner = auto.discover_tools(adb, aapt, apksigner)
+                last_manifest = auto.one_pass(adb, aapt, apksigner, state)
+            elif choice == "1":
                 print("Defaults describe the owner-reported Singapore Atto 2; replace them for any other vehicle.")
                 model = prompt("Model", "Atto 2")
                 region = prompt("Market/region", "SG")
@@ -106,7 +113,7 @@ def run_menu(adb: str, aapt: str, apksigner: str) -> int:
                 last_manifest = build_manifest(aapt, apksigner)
                 print(f"Manifest saved privately to {last_manifest}")
             elif choice in ("5", "6"):
-                serial = choose_serial(adb)
+                serial = auto.choose_authorized(adb) if choice == "6" and last_manifest == latest else choose_serial(adb)
                 if last_manifest is not None and prompt(f"Use saved manifest {last_manifest}? (y/n)", "y").lower() == "y":
                     manifest = last_manifest
                 else:
@@ -135,7 +142,9 @@ def main() -> int:
     p.add_argument("--aapt", default="aapt")
     p.add_argument("--apksigner", default="apksigner")
     args = p.parse_args()
-    return run_menu(args.adb, args.aapt, args.apksigner)
+    adb, aapt, apksigner = auto.discover_tools(args.adb, args.aapt, args.apksigner)
+    print(f"Android tools: adb={adb}; aapt={aapt}; apksigner={apksigner}")
+    return run_menu(adb, aapt, apksigner)
 
 
 if __name__ == "__main__":

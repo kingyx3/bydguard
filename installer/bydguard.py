@@ -12,7 +12,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 PROFILE_PATH = Path(__file__).with_name("profiles.json")
 PKG_RE = re.compile(r"[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z][A-Za-z0-9_]*)+")
 HEX_RE = re.compile(r"[a-fA-F0-9]{64}")
@@ -192,7 +192,22 @@ def install_package(adb: str, serial: str, entry: dict) -> None:
     verify_package(adb, serial, entry["package"])
 
 
-def install(adb: str, serial: str, manifest_path: Path, aapt: str, apksigner: str) -> None:
+def open_installed_app(adb: str, serial: str, package: str) -> None:
+    """Best-effort ordinary launcher intent; never grant permissions or alter settings."""
+    try:
+        require_device(adb, serial)
+        result = run(adb, "-s", serial, "shell", "am", "start", "-W", "-a",
+                     "android.intent.action.MAIN", "-c", "android.intent.category.LAUNCHER",
+                     "-p", package_name(package), timeout=30)
+        if not re.search(r"^Status:\s*ok\s*$", result, re.M):
+            print(f"Could not confirm {package} opened; use its normal app icon.")
+        else:
+            print(f"Opened {package}. Complete its own setup on the vehicle.")
+    except GuardError:
+        print(f"Could not open {package}; use its normal app icon if it is available.")
+
+
+def install(adb: str, serial: str, manifest_path: Path, aapt: str, apksigner: str, *, launch_apps: bool = False) -> None:
     with tempfile.TemporaryDirectory(prefix="bydguard-") as cache:
         verified = validate_manifest(read_manifest(manifest_path), Path(cache), aapt, apksigner)
         print(json.dumps(device_info(adb, serial), indent=2))
@@ -203,10 +218,14 @@ def install(adb: str, serial: str, manifest_path: Path, aapt: str, apksigner: st
         if input("Type INSTALL to proceed: ").strip() != "INSTALL":
             raise GuardError("Cancelled; no APKs installed.")
         install_package(adb, serial, verified["rescue"])
+        if launch_apps:
+            open_installed_app(adb, serial, verified["rescue"]["package"])
         print("Rescue package installed. Complete its official on-screen setup manually.")
         if input("Type READY after completing setup, or STOP to finish later: ").strip() != "READY":
             raise GuardError("Stopped after Rescue. Strike was not installed. Existing apps are not removed.")
         install_package(adb, serial, verified["strike"])
+        if launch_apps:
+            open_installed_app(adb, serial, verified["strike"]["package"])
         print("Both packages installed and package presence verified. Configure Strike on the car.")
         print("This is not proof of ADB recovery or surveillance. Follow the restart and parking test in the README.")
 

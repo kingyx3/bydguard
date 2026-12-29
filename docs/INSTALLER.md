@@ -1,8 +1,8 @@
-# BYDGuard Installer v0.2.0
+# BYDGuard Installer v0.3.0
 
 **Status: experimental; installs normal APKs only after authorized ADB is working.** Neither a universal ADB unlock nor a firmware downgrade tool. No real-vehicle install has been validated yet.
 
-If you're new, start with [HOW-TO.md](../HOW-TO.md). The menu-driven wizard (`Start-BYDGuard.cmd` on Windows, or `python3 installer/quickstart.py` on macOS/Linux) provides an easy front end to these same operations. The commands below are the advanced/manual equivalent.
+If you're new, start with [HOW-TO.md](../HOW-TO.md). The menu-driven wizard (`Start-BYDGuard.cmd` on Windows, or `python3 installer/quickstart.py` on macOS/Linux) provides an easy front end to these same operations. For personal testing, option 8 is the recommended automation: it finds local SDK tools and an existing authorized target, obtains official GitHub release assets, validates published digests and APK signatures, stores a first-use signer baseline with consent, creates a local manifest, and attempts to open both apps after installing them. See the HOW-TO for security, upstream license limits and fallback. The commands below are the advanced/manual equivalent.
 
 ## What you need
 
