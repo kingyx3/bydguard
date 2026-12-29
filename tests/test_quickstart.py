@@ -44,7 +44,7 @@ class QuickStartTests(unittest.TestCase):
                         with self.assertRaises(FileExistsError):
                             qs.build_manifest("aapt", "apksigner")
                     else:
-                        self.assertEqual(qs.build_manifest("aapt", "apksigner"), destination)
+                        self.assertEqual(qs.build_manifest("aapt", "apksigner"), destination.resolve())
                 self.assertEqual(bg.read_manifest(destination)["rescue"]["package"], "test.publisher.rescue")
 
     def test_rejects_no_authorized_device(self):
