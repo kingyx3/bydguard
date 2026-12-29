@@ -11,6 +11,8 @@ Independent Android infotainment compatibility experiments. Not affiliated with 
 - **Already authorized ADB?** Press Enter in the wizard (option 8) for automatic SDK discovery, target selection, official APK downloads and manifest creation, guided installation, and verification. Personal/non-commercial testing only; review upstream licenses.
 - **IMEI or QR authorization required?** Obtain supported authorization first. The wizard does not unlock ADB or downgrade firmware.
 
+**[Validation status and outstanding hardware gates](docs/VALIDATION.md)**
+
 ## BYDGuard desktop v0.3.0 — experimental toolkit
 
 | Component | Status |

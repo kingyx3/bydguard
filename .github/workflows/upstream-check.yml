@@ -1,0 +1,57 @@
+name: Check Official APK Downloads
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/upstream-check.yml'
+      - 'installer/automation.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v4
+      - name: Install Android signature verification tools
+        run: sdkmanager --install "build-tools;34.0.0"
+      - name: Verify official release metadata, downloads and signatures
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os
+          import sys
+          import tempfile
+          from pathlib import Path
+          sys.path.insert(0, "installer")
+          import automation as auto
+          import bydguard as bg
+          sdk = Path(os.environ.get("ANDROID_HOME") or os.environ["ANDROID_SDK_ROOT"])
+          tools = sdk / "build-tools" / "34.0.0"
+          packages = set()
+          with tempfile.TemporaryDirectory(prefix="bydguard-upstream-check-") as tmp:
+              for role in bg.ROLES:
+                  release = auto.latest_release(role)
+                  target = Path(tmp) / release["filename"]
+                  print(f"Validating {role} {release['tag']} ({release['size']} bytes)", flush=True)
+                  auto.download_release(release, target)
+                  checked = bg.inspect_apk(target, str(tools / "aapt"), str(tools / "apksigner"))
+                  if checked["sha256"] != release["sha256"]:
+                      raise RuntimeError("APK digest mismatch")
+                  if checked["package"] in packages:
+                      raise RuntimeError("Unexpected duplicate package")
+                  packages.add(checked["package"])
+                  print(f"Verified {role}: {checked['package']} SHA-256 {checked['sha256']}", flush=True)
+          print("Upstream APKs validated. No APK was installed or uploaded.", flush=True)
+          PY
