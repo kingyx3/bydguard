@@ -1,0 +1,64 @@
+name: Build Probe APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - '*.gradle'
+      - 'gradle.properties'
+      - '.github/workflows/build.yml'
+  pull_request:
+    paths:
+      - 'app/**'
+      - '*.gradle'
+      - 'gradle.properties'
+      - '.github/workflows/build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '8.9'
+      - name: Ensure SDK platform and tools
+        run: sdkmanager --install "platforms;android-35" "build-tools;34.0.0"
+      - name: Build and lint debug APK
+        run: gradle --no-daemon :app:assembleDebug :app:lintDebug
+      - name: Verify signature and zero permissions
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK=app/build/outputs/apk/debug/app-debug.apk
+          TOOLS="$ANDROID_HOME/build-tools/34.0.0"
+          "$TOOLS/apksigner" verify --verbose "$APK"
+          "$TOOLS/aapt" dump permissions "$APK" | tee permissions.txt
+          if grep -q 'uses-permission' permissions.txt; then
+            echo "Probe must declare no permissions." >&2
+            exit 1
+          fi
+          mkdir -p dist
+          cp "$APK" dist/bydguard-probe-debug.apk
+          cd dist
+          sha256sum bydguard-probe-debug.apk > bydguard-probe-debug.apk.sha256
+      - name: Upload APK and checksum
+        uses: actions/upload-artifact@v4
+        with:
+          name: bydguard-probe-debug
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 30

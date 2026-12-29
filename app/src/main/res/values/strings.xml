@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BYDGuard Probe</string>
+    <string name="launch_success">App launched successfully</string>
+    <string name="launch_detail">This screen confirms that the Android test app installed and started. It does not verify camera or ADB access.</string>
+    <string name="report_copied">Report copied. Review before sharing.</string>
+    <string name="copy_report">Copy report</string>
+    <string name="privacy_note">No network, camera, location or vehicle-control permissions. No automatic data collection.</string>
+</resources>
