@@ -9,6 +9,7 @@ from pathlib import Path
 import bydguard as bg
 import automation as auto
 import firmware_check as fw
+import adb_setup as setup
 
 
 def prompt(label: str, default: str | None = None) -> str:
@@ -80,7 +81,8 @@ def run_menu(adb: str, aapt: str, apksigner: str, state: Path | None = None) -> 
     latest = state / "latest-manifest.json"
     last_manifest: Path | None = latest if latest.is_file() else None
     while True:
-        print("\n8. Recommended: download official APKs and guide installation (personal use)")
+        print("\n10. Recommended: ADB Setup Assistant (supported authorization only)")
+        print("8. Optional: download official APKs and guide installation (personal use)")
         print("1. Check firmware / authorization plan (offline)")
         print("2. List ADB devices / check vehicle")
         print("3. Inspect a downloaded APK")
@@ -91,10 +93,13 @@ def run_menu(adb: str, aapt: str, apksigner: str, state: Path | None = None) -> 
         print("9. Inspect a local firmware recovery package (read-only)")
         print("0. Exit")
         try:
-            choice = prompt("Choose an option", "8")
+            choice = prompt("Choose an option", "10")
             if choice == "0":
                 return 0
-            if choice == "8":
+            if choice == "10":
+                adb = auto.discover_tool("adb", adb, auto.sdk_roots())
+                setup.run_setup(adb)
+            elif choice == "8":
                 adb, aapt, apksigner = auto.discover_tools(adb, aapt, apksigner)
                 last_manifest = auto.one_pass(adb, aapt, apksigner, state)
             elif choice == "1":

@@ -1,6 +1,6 @@
 # BYDGuard
 
-Independent Android infotainment compatibility experiments. Not affiliated with or endorsed by BYD.
+Independent ADB setup and compatibility toolkit for owner-authorized Android infotainment testing. Not affiliated with or endorsed by BYD. The primary goal is supported ADB enablement and connection, not a duplicate sentry application.
 
 ## Start here
 
@@ -8,7 +8,8 @@ Independent Android infotainment compatibility experiments. Not affiliated with 
 
 - **Android Probe:** [Download the APK artifact from Build Probe APK](https://github.com/kingyx3/bydguard/actions/workflows/build.yml).
 - **Desktop wizard:** [Download the latest successful Test Installer artifact](https://github.com/kingyx3/bydguard/actions/workflows/installer.yml). Extract `bydguard-installer`, then double-click `Start-BYDGuard.cmd` on Windows or run `python3 installer/quickstart.py` in Terminal on macOS/Linux. Python 3.10+ and Android SDK tools are required for installation.
-- **Already authorized ADB?** Press Enter in the wizard (option 8) for automatic SDK discovery, target selection, official APK downloads and manifest creation, guided installation, and verification. Personal/non-commercial testing only; review upstream licenses.
+- **Need ADB setup?** Press Enter in the wizard (option 10). See [ADB Setup Assistant](docs/ADB-SETUP.md). It distinguishes BYD service authorization from standard Android pairing and checks connection state.
+- **Already authorized ADB?** Choose optional wizard option 8 for automatic SDK discovery, target selection, official APK downloads and manifest creation, guided installation, and verification. Personal/non-commercial testing only; review upstream licenses.
 - **IMEI or QR authorization required?** Obtain supported authorization first. The wizard does not unlock ADB or downgrade firmware.
 
 **[Validation status and outstanding hardware gates](docs/VALIDATION.md)**
@@ -18,7 +19,8 @@ Independent Android infotainment compatibility experiments. Not affiliated with 
 | Component | Status |
 | --- | --- |
 | Android Probe + authorization assistant | Permission-free APK; reports build info and manually selected authorization type |
-| Desktop Installer | Menu-driven desktop wizard and Python CLI: automatic official release downloads, local signer pins, firmware planning, explicit authorized-device checks, APK integrity/signature checks, Rescue then Strike installation, package verification |
+| ADB Setup Assistant (primary) | Standard owner-approved USB/wireless setup guidance, explicit local pairing and connectivity checks; BYD service authorization not implemented |
+| Desktop Installer (optional) | Menu-driven desktop wizard and Python CLI: automatic official release downloads, local signer pins, firmware planning, explicit authorized-device checks, APK integrity/signature checks, Rescue then Strike installation, package verification |
 | Legacy IMEI or QR verification | Guided supported authorization only; no unlock credentials or bypass |
 | Firmware recovery package inspection | Offline SHA-256 and byte-size comparison; no signature or compatibility approval |
 | Firmware downgrade | Blocked pending verified compatibility and supported restoration |

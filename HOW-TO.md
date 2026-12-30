@@ -1,6 +1,6 @@
 # BYDGuard — start here
 
-**Read this first:** BYDGuard desktop v0.3.0 is a development toolkit, not an ADB unlocking service. The Android Probe tests an ordinary APK installation. The desktop wizard can install Strike ADB Rescue and Strike **only after the vehicle has authorized ADB**. No firmware downgrade, service-password generation or QR authorization bypass is implemented. Real-vehicle installation remains untested.
+**Read this first:** BYDGuard desktop v0.3.0 is a development toolkit, not an ADB unlocking service. The Android Probe tests an ordinary APK installation. The default desktop wizard action is ADB Setup Assistant (option 10). It helps establish and verify an owner-authorized connection using standard Android tools, but cannot clear the BYD service gate. The optional desktop installer can install Strike ADB Rescue and Strike **only after the vehicle has authorized ADB**. No firmware downgrade, service-password generation or QR authorization bypass is implemented. Real-vehicle installation remains untested.
 
 ## Choose your starting point
 
@@ -13,13 +13,22 @@
 
 You do **not** need to install the Probe in order to use the desktop wizard. Park your own vehicle, or obtain the owner's express consent before making any changes.
 
-## Fastest route (recommended for personal testing)
+## Primary route: enable and verify ADB where supported
+
+1. With the vehicle parked, install trusted [Android SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools) on your own computer.
+2. Download the latest successful installer artifact and launch the wizard. Press **Enter** for **10 — ADB Setup Assistant**.
+3. Select the authorization screen you actually have. If it is the BYD factory-service QR/password, the assistant stops and identifies the missing manufacturer authorization. If standard Android developer debugging is available, follow the [ADB setup guide](docs/ADB-SETUP.md).
+4. Verify the target is authorized. Close the connection and turn off debugging when not needed.
+
+The ADB-only route does not require Strike, Android Build Tools, or a firmware package. No BYD service credential or firmware downgrade is included.
+
+## Optional: install existing apps after authorized ADB (personal testing)
 
 Once you have an authorized ADB connection, you no longer need to download the APKs, copy hashes, or create a manifest yourself:
 
 1. Install Python 3.10+, Google's Android SDK Platform Tools and Build Tools once (see Part 3). The wizard looks in PATH, ANDROID_HOME, ANDROID_SDK_ROOT, and common Android Studio SDK locations; it does not silently install developer tools.
 2. Download the latest successful **bydguard-installer** artifact from [Test Installer](https://github.com/kingyx3/bydguard/actions/workflows/installer.yml). Extract it and double-click **Start-BYDGuard.cmd** (Windows) or run `python3 installer/quickstart.py` (macOS/Linux).
-3. Press **Enter** for the recommended mode (8). Select the existing authorized ADB target by number, or confirm the only target if just one is listed. The wizard checks basic Android 9+ and ARM64 prerequisites.
+3. Select **8** for the optional app installation mode. Select the existing authorized ADB target by number, or confirm the only target if just one is listed. The wizard checks basic Android 9+ and ARM64 prerequisites.
 4. Review the [Strike EULA](https://github.com/UnrealSalty/Strike/blob/main/EULA.md) and [Rescue license](https://github.com/UnrealSalty/Strike-ADB-Rescue/blob/main/LICENSE). Type `PERSONAL` for your personal non-commercial use if you accept the terms. Strike already includes ADB recovery; Rescue is normally redundant when using Strike. This workflow prepares both as originally requested; do not activate overlapping recovery features.
 5. The wizard fetches both official GitHub Releases, downloads the named APK assets, validates the release API SHA-256 and file size, verifies APK signatures using Android Build Tools, and generates a local manifest. At first use, review the package names and signing fingerprints and type `TRUST` only if you trust the official release accounts. Future runs check the locally stored signer baseline. This is trust on first use via the official publisher's authenticated release endpoints, not an independently certified publisher fingerprint. If you prefer independent fingerprints, use the original manual option 4.
 6. After reviewing the connected vehicle and packages, type `INSTALL`. The wizard attempts to open the apps after installing them. Complete Rescue's setup on the screen, then type `READY` to install Strike. Finish Strike's setup on the vehicle. Confirm the vehicle is parked. This flow does not automate Android consent dialogs.
@@ -75,10 +84,11 @@ py -3 installer/quickstart.py
 python3 installer/quickstart.py
 ```
 
-The wizard presents this menu (use 8 for the automated route above, or the manual steps below):
+The wizard presents this menu (use 10 for ADB setup, 8 for optional app installation, or the manual steps below):
 
 ```text
-8. Recommended: download official APKs and guide installation (personal use)
+10. Recommended: ADB Setup Assistant (supported authorization only)
+8. Optional: download official APKs and guide installation (personal use)
 1. Check firmware / authorization plan (offline)
 2. List ADB devices / check vehicle
 3. Inspect a downloaded APK
